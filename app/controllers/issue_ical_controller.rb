@@ -2,7 +2,7 @@
 
 # Serves issues as an iCalendar feed:
 #   /issue_ical/my.ics?key=ATOM_KEY                  issues assigned to me (or my groups),
-#                                                     plus watched issues if I chose so
+#                                                     plus watched issues unless I turned them off
 #   /projects/:project_id/issue_ical.ics?key=ATOM_KEY issues of a project
 #
 # Either feed takes an optional tracker_id=N to list only issues of that

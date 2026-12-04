@@ -11,7 +11,9 @@ module RedmineIssueIcal
   # The preference key keeps its 0.3.0 name so saved choices carry over.
   #
   # issue_ical_watched: also put issues the user watches in the personal
-  # feed (off by default, because Redmine makes authors watchers).
+  # feed. On by default since 0.10.0. It is stored as an opt-out under a new
+  # key, so the "off" that 0.5.0 - 0.9.0 saved for everyone who saved My
+  # account (the checkbox posts "0" when unticked) no longer counts.
   module UserPreferencePatch
     CLOSED_OPTIONS = %w[mark ox status plain hide].freeze
     CLOSED_DEFAULT = 'mark'
@@ -30,11 +32,11 @@ module RedmineIssueIcal
     end
 
     def issue_ical_watched
-      self[:issue_ical_watched].to_s == '1'
+      self[:issue_ical_exclude_watched].to_s != '1'
     end
 
     def issue_ical_watched=(value)
-      self[:issue_ical_watched] = ['1', 'true', true].include?(value) ? '1' : '0'
+      self[:issue_ical_exclude_watched] = ['1', 'true', true].include?(value) ? '0' : '1'
     end
   end
 end

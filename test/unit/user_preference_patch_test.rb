@@ -20,13 +20,19 @@ class UserPreferencePatchTest < ActiveSupport::TestCase
     assert_equal 'mark', pref.issue_ical_closed
   end
 
-  test 'watched issues are off by default and can be turned on' do
+  test 'watched issues are on by default and can be turned off' do
     pref = UserPreference.new
-    assert_not pref.issue_ical_watched
-    pref.issue_ical_watched = '1'
     assert pref.issue_ical_watched
     pref.issue_ical_watched = '0'
     assert_not pref.issue_ical_watched
+    pref.issue_ical_watched = '1'
+    assert pref.issue_ical_watched
+  end
+
+  test 'the off saved before watched issues became the default is ignored' do
+    pref = UserPreference.new
+    pref[:issue_ical_watched] = '0' # as saved by 0.5.0 - 0.9.0
+    assert pref.issue_ical_watched
   end
 
   test 'are safe attributes' do

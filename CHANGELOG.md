@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 (2026-12-04)
+
+- Watched issues are now in the personal feed by default, for everyone: issues you (or your groups) watch show up without changing any setting. The "off" that earlier versions saved for anyone who saved *My account* is not carried over; to leave watched issues out, untick *My account → Preferences → Calendar: my issues → Include watched issues* again.
+- Korean label renamed to Redmine's own words: *지켜보고 있는 일감 포함 (일감관람자)*.
+
 ## 0.9.0 (2026-11-27)
 
 - Start and end time go together: when both fields are set up, saving an issue with only one of the two times shows an error asking for the other. Older issues with a single time can still be edited for other reasons until a time is changed.
